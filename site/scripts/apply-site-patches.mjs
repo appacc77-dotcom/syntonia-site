@@ -61,7 +61,7 @@ const FOOTER_LINKS = [
 const CONTENT_LINKS = [
   ['2826', '/quiz.html'],                              // masters: карточка «Пройти диагностику»
   ['2837', '/method.html'],                            // masters: карточка «Узнать о методе»
-  ['3219', '/library/book-chapter-intro.html'],        // library: «читать онлайн»
+  ['3219', '/library/book.html'],                      // library: «читать онлайн»
   ['4304', '/library/book-chapter-intro.html'],        // book-chapter: TOC «Введение»
   ['4312', '/library/book-chapter-technique.html'],    // book-chapter: TOC «Техника… Боли»
   ['4314', '/library/book-chapter-story.html'],        // book-chapter: TOC «История Анны»

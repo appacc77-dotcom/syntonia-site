@@ -27,6 +27,12 @@
    "ogType": "website",
    "ogImage": "social/og-library.jpg"
   },
+  "/library/book.html": {
+   "title": "Коды построения реальности — читать онлайн",
+   "description": "Книга Екатерины Лебедевой о семи состояниях жизни: боль, гнев, страх, негодование, гордыня, растерянность и тепло. С техниками для каждого кода.",
+   "ogType": "article",
+   "ogImage": "social/og-library-book-chapter-intro.jpg"
+  },
   "/library/book-chapter.html": {
    "title": "Код 1. Боль — Коды построения реальности",
    "description": "Первая глава книги Syntonia: как читать код боли, техника самостоятельной работы и история Анны.",

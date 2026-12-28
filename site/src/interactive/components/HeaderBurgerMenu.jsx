@@ -25,10 +25,7 @@ const GROUPS = [
   {
     title: 'библиотека',
     items: [
-      { href: '/library/book-chapter.html', label: 'Глава' },
-      { href: '/library/book-chapter-intro.html', label: 'Вступление' },
-      { href: '/library/book-chapter-technique.html', label: 'Техника' },
-      { href: '/library/book-chapter-story.html', label: 'История' },
+      { href: '/library/book.html', label: 'Читать книгу' },
     ],
   },
 ]
