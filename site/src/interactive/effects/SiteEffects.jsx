@@ -1,6 +1,7 @@
 // Эффекты всех страниц: слой поверх разметки из Figma. Блоки, тексты и порядок не меняются.
 // Какие узлы оживают, решает effects.css; здесь — только то, чего CSS не умеет.
 import { useEffect, useRef, useState } from 'react'
+import { useRoute } from '../links.jsx'
 import './effects.css'
 
 const HEROES = [953, 2694, 3200, 5009, 5951, 8231, 9024].map((id) => `[data-node="${id}"]`).join(',')
@@ -80,10 +81,28 @@ function useLinkTouch(root) {
   }, [root])
 }
 
+/** На главной логотип поднимает страницу вверх, а не перезагружает её. */
+function useLogoTop(root) {
+  const route = useRoute()
+  useEffect(() => {
+    if (route !== '/' && route !== '/index.html') return
+    const node = root.current
+    const onClick = (e) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !e.target.closest?.('.site-header-logo')) return
+      e.preventDefault()
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' })
+    }
+    node.addEventListener('click', onClick)
+    return () => node.removeEventListener('click', onClick)
+  }, [root, route])
+}
+
 export function SiteEffects({ children }) {
   const root = useRef(null)
   useHeroLight(root)
   useLinkTouch(root)
+  useLogoTop(root)
   const hidden = useHeaderHidden(root)
   return (
     <div ref={root} className={hidden ? 'fx fx-header-hidden' : 'fx'}>
