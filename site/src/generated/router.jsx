@@ -1,4 +1,4 @@
-import { Page } from './Page.jsx'
+import { HomePage as Page } from '../interactive/home/HomePage.jsx'
 import { MastersPage } from './pages/masters.jsx'
 import { LibraryPage } from './pages/library.jsx'
 import { BOOK_REDIRECTS, BookReaderPage } from '../interactive/reader/BookReaderPage.jsx'

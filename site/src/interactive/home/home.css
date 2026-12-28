@@ -1,0 +1,161 @@
+/* Главная: текст неподвижен, движутся только картинки. Без JS и при prefers-reduced-motion всё видно сразу. */
+.home {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(20px, 5vw, 80px);
+  --gap: clamp(88px, 12vw, 176px);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: 'Golos Text', sans-serif;
+  overflow-x: clip;
+}
+/* transform у анимации страницы ломает position: fixed шапки */
+.m3-page-reveal > .home { animation: none; }
+
+.home-h2 { font: 300 clamp(32px, 4vw, 56px)/1.15 'Literata', serif; color: var(--color-text-heading); text-wrap: balance; }
+.home-h3 { font: 300 clamp(26px, 2.6vw, 38px)/1.25 'Literata', serif; color: var(--color-text-heading); text-wrap: balance; }
+.home-text { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; max-width: 34em; }
+.home-photo { width: 100%; height: 100%; background-size: cover; background-position: center; }
+.home-frame { overflow: hidden; }
+
+.home-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px;
+  border: 1px solid var(--color-accent); border-radius: var(--radius-s); color: var(--color-accent);
+  font-size: 17px; text-decoration: none; transition: background-color 250ms ease, color 250ms ease;
+}
+.home-button:hover { background: var(--color-accent); color: #fff; }
+.home-button-light { border-color: #fff; color: #fff; }
+.home-button-light:hover { background: #fff; color: var(--color-text-heading); }
+.home-link {
+  display: inline-block; padding: 10px 0; color: var(--color-accent); font-size: 17px; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 1px no-repeat;
+  transition: background-size 400ms var(--ease);
+}
+.home-link:hover { background-size: 35% 1px; }
+
+.home-header { position: fixed; z-index: 50; top: 8px; left: 8px; right: 8px; transition: transform 450ms var(--ease); }
+.home-header.is-hidden:not(:focus-within) { transform: translateY(calc(-100% - 16px)); }
+
+/* 1. Первый экран */
+.home-hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #4a3a29; }
+.home-hero-photo { position: absolute; inset: 0; }
+.home-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(35, 25, 15, 0.72), rgba(35, 25, 15, 0.08) 70%); }
+.home-hero-body { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(40px, 8vh, 88px); color: #fff; }
+.home-hero h1 { font: 300 clamp(40px, 6.2vw, 92px)/1.04 'Literata', serif; letter-spacing: -0.02em; max-width: 11em; text-wrap: balance; }
+.home-hero p { margin: 24px 0 32px; max-width: 30em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; }
+
+/* 2. Узнавание */
+.home-pain { padding: var(--gap) var(--gutter); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); max-width: 1440px; margin: 0 auto; }
+.home-pain .home-h2 { position: sticky; top: 140px; align-self: start; }
+.home-pain li { padding: 28px 0; border-top: 1px solid var(--color-thread); font: 300 clamp(21px, 1.9vw, 28px)/1.4 'Literata', serif; }
+.home-pain li:last-child { border-bottom: 1px solid var(--color-thread); }
+
+/* 3. Екатерина */
+.home-founder { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(32px, 6vw, 104px); padding-right: var(--gutter); }
+.home-founder .home-frame { height: min(92vh, 900px); }
+.home-founder blockquote { font: italic 400 clamp(28px, 3vw, 44px)/1.3 'Lora', serif; color: var(--color-text-heading); text-wrap: balance; }
+.home-sign { margin: 28px 0 20px; font: 400 clamp(40px, 3.6vw, 56px)/1.1 'Hurricane', cursive; color: var(--color-accent); }
+.home-founder .home-link { margin-top: 20px; }
+
+/* 4. Как проходит работа */
+.home-process { padding: var(--gap) var(--gutter) 0; max-width: 1440px; margin: 0 auto; }
+.home-process-title { text-align: center; }
+.home-process-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 104px); }
+.home-process-stage { position: sticky; top: 0; height: 100vh; }
+.home-process-stage .home-photo { position: absolute; inset: 14vh 0; width: auto; height: auto; opacity: 0; transition: opacity 700ms ease; }
+.home-process-stage .is-active { opacity: 1; }
+.home-steps li { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.home-steps li:last-child { min-height: 100vh; }
+.home-step-photo { display: none; }
+
+/* 5. Дверь: кадр раскрывается до края экрана */
+.home-door { position: relative; height: 100vh; height: 100svh; min-height: 560px; }
+.home-door-frame { position: absolute; inset: 0; overflow: hidden; }
+.home-door-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(35, 25, 15, 0.6), rgba(35, 25, 15, 0.1) 70%); }
+.home-door-body { position: absolute; left: clamp(40px, 11vw, 180px); right: clamp(40px, 11vw, 180px); top: 50%; transform: translateY(-50%); color: #fff; }
+.home-door .home-h2 { color: #fff; max-width: 11em; }
+.home-door p { margin: 20px 0 32px; max-width: 26em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; }
+
+/* 6. Форматы */
+.home-formats { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 104px); padding: var(--gap) var(--gutter); max-width: 1440px; margin: 0 auto; scroll-margin-top: 0; }
+.home-formats-stage { position: sticky; top: 12vh; height: 76vh; overflow: hidden; }
+.home-formats-stage .home-photo { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0s 800ms; }
+.home-formats-stage .is-active { z-index: 1; clip-path: inset(0); transition: clip-path 800ms var(--ease); }
+.home-format-list { margin-top: 40px; }
+.home-format-list li { border-top: 1px solid var(--color-thread); }
+.home-format-list button { width: 100%; display: grid; grid-template-columns: 1fr 96px 64px; gap: 16px; align-items: baseline; padding: 26px 0; text-align: left; cursor: pointer; }
+.home-format-name { font: 300 clamp(22px, 2vw, 29px)/1.25 'Literata', serif; color: var(--color-text-heading); transition: color 250ms ease; }
+.home-format-list button:hover .home-format-name { color: var(--color-accent-muted); }
+.home-format-meta { font-size: 16px; font-variant-numeric: tabular-nums; }
+.home-format-meta:last-child { text-align: right; }
+.home-format-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms var(--ease); }
+.is-active > .home-format-panel { grid-template-rows: 1fr; }
+.home-format-panel > div { overflow: hidden; }
+.home-format-panel .home-button { margin: 20px 0 32px; }
+.home-note { margin-top: 0; padding-top: 24px; border-top: 1px solid var(--color-thread); font-size: 16px; line-height: 1.6; color: var(--color-text-deep); }
+
+/* 7. Голоса */
+.home-voices { padding: var(--gap) var(--gutter); background: var(--color-bg-surface); text-align: center; }
+.home-voice-stack { display: grid; align-items: center; max-width: 980px; margin: 40px auto; }
+.home-voice-stack figure { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 250ms ease, visibility 0s 250ms; }
+.home-voice-stack .is-active { opacity: 1; visibility: visible; transition: opacity 600ms ease 200ms; }
+.home-voices blockquote { font: italic 400 clamp(20px, 2vw, 29px)/1.5 'Lora', serif; color: var(--color-text-heading); text-wrap: pretty; }
+.home-voices figcaption { margin-top: 28px; font-size: 16px; color: var(--color-text-deep); }
+.home-voice-nav { display: inline-flex; align-items: center; gap: 20px; font-variant-numeric: tabular-nums; }
+.home-voice-nav button { width: 52px; height: 52px; border: 1px solid var(--color-thread); border-radius: 50%; font-size: 20px; color: var(--color-accent); cursor: pointer; transition: background-color 250ms ease, color 250ms ease; }
+.home-voice-nav button:hover { background: var(--color-accent); color: #fff; }
+
+/* 8. Библиотека */
+.home-library { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: clamp(32px, 6vw, 104px); padding: var(--gap) var(--gutter) 0 0; }
+.home-library .home-frame { height: min(80vh, 760px); }
+.home-library .home-text { margin: 24px 0 16px; }
+
+/* 9. Вопросы */
+.home-faq { max-width: 900px; margin: 0 auto; padding: var(--gap) 20px; text-align: center; }
+.home-faq-list { margin: 48px 0 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: left; }
+
+@media (max-width: 860px) {
+  .home-pain, .home-founder, .home-process-grid, .home-formats, .home-library { grid-template-columns: minmax(0, 1fr); }
+  .home-pain .home-h2 { position: static; }
+  .home-pain li { padding: 22px 0; }
+  .home-founder { padding-right: 0; }
+  .home-founder .home-frame { height: 118vw; max-height: 76vh; }
+  .home-founder-body { padding: 0 var(--gutter); }
+  .home-process-stage { display: none; }
+  .home-process-title { text-align: left; }
+  .home-steps li, .home-steps li:last-child { min-height: 0; padding-top: 48px; }
+  .home-door { margin-top: var(--gap); }
+  .home-step-photo { display: block; height: 70vw; }
+  .home-door-body { left: 40px; right: 40px; top: auto; bottom: 64px; transform: none; }
+  .home-door-frame::after { background: linear-gradient(to top, rgba(35, 25, 15, 0.85), rgba(35, 25, 15, 0.45) 50%, rgba(35, 25, 15, 0) 85%); }
+  .home-formats-stage { position: relative; top: 0; height: 62vw; }
+  .home-format-list { margin-top: 24px; }
+  .home-format-list button { grid-template-columns: 1fr auto; gap: 6px 16px; padding: 20px 0; }
+  .home-format-name { grid-column: 1 / -1; }
+  .home-library { padding-right: 0; }
+  .home-library .home-frame { height: 88vw; }
+  .home-library > div:last-child { padding: 0 var(--gutter); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero-photo { animation: home-settle 2.4s var(--ease) both; }
+  @keyframes home-settle { from { transform: scale(1.09); } }
+  .home-hero-body > * { animation: home-rise 900ms var(--ease) both; }
+  .home-hero-body > :nth-child(2) { animation-delay: 140ms; }
+  .home-hero-body > :nth-child(3) { animation-delay: 280ms; }
+  @keyframes home-rise { from { opacity: 0; transform: translateY(24px); } }
+
+  /* движение по прокрутке — средствами браузера; где не поддержано, картинка просто стоит */
+  @supports (animation-timeline: view()) {
+    .home-door { view-timeline: --door block; }
+    .home-door-frame { animation: home-open linear both; animation-timeline: --door; animation-range: entry 20% entry 100%; }
+    @keyframes home-open { from { clip-path: inset(12% 18%); } to { clip-path: inset(0); } }
+    .home-frame { view-timeline: --frame block; }
+    .home-frame > .home-photo { animation: home-zoom linear both; animation-timeline: --frame; animation-range: entry 0% cover 60%; }
+    @keyframes home-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
+    .home-sign { animation: home-write linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    @keyframes home-write { from { clip-path: inset(-20% 100% -20% -5%); } to { clip-path: inset(-20% -5%); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home *, .home { transition: none !important; }
+}
