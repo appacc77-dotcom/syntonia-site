@@ -8,6 +8,7 @@ import './generated/vector-extra.css'
 import './generated/practice-arrows.css'
 import './generated/quiz-overrides.css'
 import './base.css'
+import './mobile.css'
 import './interactive/styles/motion.css'
 
 const container = document.getElementById('root')

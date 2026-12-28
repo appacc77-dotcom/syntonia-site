@@ -1,0 +1,546 @@
+/* Мобильный слой (до 860 px). Кодоген FigCraft свёрстан под 1440 px, поэтому здесь снимаются
+   фиксированные размеры, а ряды складываются в колонку. Выше 860 px ничего не меняется. */
+@media (max-width: 860px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* --- Каркас --- */
+  main#main {
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+  }
+  main#main :is([class^='w-['], [class*=' w-[']) {
+    max-width: 100%;
+  }
+  main#main :is(.flex-row, .flex-col) > * {
+    min-width: 0;
+  }
+
+  /* --- Ряды → колонки (контейнеры шириной с секцию) --- */
+  main#main :is(.flex-row):is(
+    [class*='max-w-[1440px]'], [class*='max-w-[1280px]'], [class*='max-w-[1184px]'], [class*='max-w-[1080px]'],
+    [class*='w-[1440px]'], [class*='w-[1280px]'], [class*='w-[1184px]'], [class*='w-[1080px]']
+  ) {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* --- Текст --- */
+  main#main :is(p, h1, h2, h3, h4, span, a):is([class*='white-space:nowrap']) {
+    white-space: normal;
+  }
+  main#main :is(p, h1, h2, h3, h4, span, a, div) {
+    overflow-wrap: break-word;
+  }
+  main#main :is([class*='text-[64px]'], [class*='text-[65px]'], [class*='text-[75px]']) {
+    font-size: clamp(34px, 10vw, 52px);
+    line-height: 1.12;
+  }
+  main#main [class*='text-[48px]'] {
+    font-size: clamp(29px, 8vw, 40px);
+    line-height: 1.2;
+  }
+  main#main :is([class*='text-[42px]'], [class*='text-[43px]'], [class*='text-[44px]'], [class*='text-[38px]']) {
+    font-size: clamp(26px, 7vw, 36px);
+    line-height: 1.25;
+  }
+
+  /* ширины, заданные инлайном (тексты из Figma и колонки) */
+  main#main [style*='width:'] {
+    max-width: 100%;
+  }
+  /* крупные боковые отступы макета */
+  main#main :is([class*='px-space-2xl'], [class*='px-space-3xl'], [class*='px-space-4xl'], [class*='px-space-5xl']) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  main#main :is([class*=' p-space-2xl'], [class*=' p-space-3xl'], [class*=' p-space-4xl']) {
+    padding: 32px 20px;
+  }
+  main#main :is([class*='py-space-4xl'], [class*='py-space-5xl']) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  main#main .flex-row[class*='px-6'],
+  main#main .flex-col[class*='px-6'] {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* --- Шапка: логотип + бургер на всех страницах --- */
+  main#main .site-header-nav {
+    display: none;
+  }
+  main#main .site-header-actions {
+    max-width: none;
+  }
+  main#main .site-header-tools {
+    display: none;
+  }
+
+  /* --- Подвал --- */
+  main#main footer .flex-row {
+    flex-wrap: wrap;
+    gap: 32px 40px;
+    width: 100%;
+    max-width: 100%;
+  }
+  main#main footer > div,
+  main#main footer > div[class*='px-space-'] {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  main#main footer .flex-row > .w-69 {
+    width: 100%;
+  }
+  main#main footer .flex-row .flex-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  main#main footer .flex-col {
+    min-height: 0;
+  }
+  main#main footer a {
+    padding-block: 4px;
+  }
+
+  /* --- Главная: слайдер форматов --- */
+  main#main .format-stage {
+    flex-direction: row;
+    min-height: 240px;
+  }
+  main#main .format-photo {
+    background-size: cover !important;
+    background-position: center !important;
+  }
+  main#main .format-counter {
+    left: 50%;
+    top: auto;
+    bottom: 16px;
+    transform: translateX(-50%);
+  }
+  main#main .format-tabs {
+    height: auto;
+    overflow: visible;
+  }
+  main#main .format-tabs > * {
+    position: static;
+    flex-direction: column;
+    gap: 8px;
+  }
+  main#main .format-tabs > [inert] {
+    display: none;
+  }
+  main#main .format-tab {
+    width: 100%;
+    min-height: 0;
+  }
+  main#main .format-tab > * {
+    max-width: 100%;
+    height: auto;
+  }
+  main#main .format-tab-active > a {
+    height: 48px;
+    width: 100%;
+  }
+  main#main .format-tab-idle {
+    gap: 12px;
+    padding: 16px;
+    border-top: 1px solid var(--color-thread, #c9bea4);
+  }
+  main#main .format-tab-idle > .tab-divider {
+    display: none;
+  }
+  main#main .format-tab-idle > :last-child {
+    padding-left: 40px;
+  }
+
+  /* --- Главная: отзывы --- */
+  main#main .voice-track {
+    --voice-step: calc(100% + 16px);
+    gap: 16px;
+  }
+  main#main .voice-card {
+    width: 100%;
+    min-height: 0;
+    padding: 24px 20px;
+  }
+  main#main .voice-card > .flex-col {
+    min-height: 0;
+  }
+  main#main .voice-controls {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* --- Практика: карточки листаются пальцем --- */
+  main#main .practice-track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    scrollbar-width: none;
+  }
+  main#main .practice-slide {
+    scroll-snap-align: start;
+    max-width: 85%;
+  }
+  main#main .practice-arrow {
+    display: none;
+  }
+
+  /* --- Мастера: аккордеон основателя (активный слой в потоке) --- */
+  main#main [data-node='2716'] {
+    width: 100%;
+    min-height: 0;
+  }
+  main#main [data-node='2716'] > * {
+    position: static;
+  }
+  main#main [data-node='2716'] > .opacity-0 {
+    display: none;
+  }
+
+  /* --- Запись: карточки форматов и описание (активный слой в потоке) --- */
+  main#main .booking-format {
+    min-height: 0;
+    padding: 20px 16px;
+  }
+  main#main .booking-format > p:first-child {
+    max-width: 44px;
+  }
+  main#main .booking-format > div {
+    min-height: 0;
+  }
+  main#main .booking-format-layer {
+    position: static;
+    min-height: 0;
+  }
+  main#main .booking-format-layer > div {
+    min-height: 0;
+  }
+  main#main .booking-format-layer.opacity-0 {
+    display: none;
+  }
+  main#main .booking-panels {
+    height: auto !important;
+  }
+  main#main .booking-panels > * {
+    position: static;
+  }
+  main#main .booking-panels > .opacity-0 {
+    display: none;
+  }
+  /* 16 px — иначе iOS увеличивает страницу при фокусе в поле */
+  main#main :is(input, textarea) {
+    font-size: 16px;
+  }
+
+  /* ====== Второй проход: точечные правила ====== */
+
+  /* поля: у секции есть, у вложенных блоков второй раз не нужны */
+  main#main :is([data-node='5009'], [data-node='5042'], [data-node='5155'], [data-node='5173'], [data-node='5422'], [data-node='5671'], [data-node='5790']) {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  /* минимальные высоты колонок из макета: контент сам задаёт высоту */
+  main#main > * .flex-col[class*='min-h-[']:not(:empty):not(button) {
+    min-height: 0;
+  }
+  main#main .items-center.flex-col > :is(p, h1, h2, h3) {
+    text-align: center;
+  }
+  /* рукописные номера и короткие подписи не переносим */
+  main#main [class*="font-['Great_Vibes']"][class*='white-space:nowrap'],
+  main#main label + p {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* --- Кнопки и ссылки со стрелкой: в одну строку, ширина по тексту --- */
+  main#main .flex-row:not(.justify-center):has(> .flex-row.justify-center.items-center) {
+    flex-wrap: wrap;
+  }
+  main#main .flex-row.justify-center.items-center:is([class*='py-space-s'], [class*='cursor-pointer'], [class*='no-underline']) {
+    width: auto;
+    flex: 0 1 auto;
+    min-height: 45px;
+  }
+  main#main .flex-row.justify-center.items-center:is([class*='py-space-s'], [class*='no-underline']) > :is(p, a, span) {
+    white-space: nowrap;
+  }
+
+  /* --- Главная --- */
+  /* фото основателя: в кадре лицо, текст снизу на затемнении */
+  main#main > [data-node='966'] {
+    min-height: 540px;
+    justify-content: flex-end;
+    padding-bottom: 32px;
+    background-size: auto 100%;
+    background-position: 74% top;
+  }
+  main#main > [data-node='966']::before {
+    content: '';
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(to top, rgb(45 28 16 / 0.88), transparent);
+  }
+  main#main [data-node='1042'] {
+    padding: 32px 20px;
+    border-radius: 0 0 12px 12px;
+  }
+  main#main [data-node='1046'] {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  main#main [data-node='1046'] > p {
+    white-space: nowrap;
+  }
+  main#main [data-node='1089'] {
+    padding-block: 0 32px;
+  }
+  /* текст поверх фото библиотеки: светлая подложка */
+  main#main > [data-node='1254']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(251 248 241 / 0.86);
+  }
+
+  /* --- Мастера --- */
+  main#main [data-node='2693'] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  main#main [data-node='2694'] {
+    min-height: 0;
+    padding: 132px 20px 32px;
+  }
+  main#main [data-node='2714'] {
+    width: 100%;
+    min-height: 0;
+    padding: 20px;
+  }
+  main#main [data-node='2715'] {
+    padding: 24px 16px;
+    background-size: cover !important;
+  }
+
+  /* --- Практика: карточка = фото сверху, текст снизу --- */
+  main#main > [data-node='5009'] {
+    min-height: 620px;
+    padding-top: 120px;
+  }
+  main#main [data-node='5011'] {
+    font-size: clamp(42px, 13vw, 72px);
+    line-height: 1.05;
+  }
+  main#main .flex-row[class*='max-w-[624px]'] {
+    flex-direction: column;
+    flex: none;
+  }
+  main#main .flex-row[class*='max-w-[624px]'] > [class*='max-w-[236px]'] {
+    max-width: 100%;
+    min-height: 240px;
+    background-position: center 25% !important;
+    background-size: cover !important;
+  }
+  main#main .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] {
+    max-width: 100%;
+    padding: 20px;
+  }
+  main#main [data-node='5807'] [data-node] {
+    white-space: normal;
+  }
+
+  /* --- Запись --- */
+  main#main [data-node='8319'] {
+    display: none;
+  }
+
+  /* --- Главы книги: панель «назад / глава / размер текста» --- */
+  main#main .site-header-inner > * {
+    position: relative !important;
+    left: auto !important;
+  }
+  main#main .site-header-actions {
+    flex: 1 1 auto !important;
+    width: auto !important;
+  }
+  main#main .flex-row[class*='gap-[430px]'] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  main#main .flex-row[class*='gap-[430px]'] > * {
+    left: auto !important;
+    top: auto !important;
+  }
+
+  /* --- Юридические страницы: оглавление над текстом --- */
+  main#main .flex-row[class*='w-[1056px]'] {
+    flex-direction: column;
+    gap: 40px;
+  }
+  main#main .flex-row[class*='w-[1056px]'] > * {
+    max-width: 100%;
+  }
+  main#main .flex-row[class*='w-[1056px]'] p[class*='text-[20px]'] {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* --- Оформление покупки --- */
+  main#main[data-node='10610'] {
+    min-height: 100vh;
+  }
+  main#main[data-node='10610'] > div:nth-child(2) {
+    width: 100% !important;
+    height: 100%;
+  }
+  main#main[data-node='10610'] > div:nth-child(3) {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    padding: 120px 12px 40px;
+  }
+  main#main [data-node='10641'] {
+    padding: 28px 20px;
+  }
+
+  /* ====== Третий проход ====== */
+  /* область нажатия меню — не меньше 44 px */
+  main#main .site-header-burger {
+    min-height: 44px;
+    min-width: 44px;
+    flex: none;
+  }
+  main#main .flex-row.justify-center.items-center:is([class*='py-space-s'], [class*='cursor-pointer'], [class*='no-underline']) {
+    flex-wrap: nowrap;
+  }
+  main#main .flex-row.justify-center.items-center > .flex-row[class*='max-w-[14px]'] {
+    flex: 0 0 14px;
+  }
+  main#main .flex-row.justify-center.items-center > .flex-row[class*='max-w-[17px]'] {
+    flex: 0 0 17px;
+  }
+  /* длинная подпись кнопки в «Библиотеке» */
+  main#main [data-node='3205'] {
+    white-space: normal !important;
+    text-align: center;
+  }
+  /* фрагменты фото за текстом: затемнение для читаемости */
+  main#main > :is([data-node='5009'], [data-node='3200'])::before,
+  main#main [data-node='2694']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(30 22 12 / 0.72), rgb(30 22 12 / 0.3));
+  }
+  main#main [data-node='2694'] {
+    padding-top: 340px;
+    background-size: cover, auto 560px !important;
+    background-position: center, 72% top !important;
+    background-repeat: no-repeat !important;
+    background-color: #2a2116;
+  }
+  /* список глав поверх текста и панели размера */
+  main#main > [data-node='4288'],
+  main#main [data-node='4297'] {
+    z-index: 5;
+  }
+  main#main [data-node='4303'] {
+    z-index: 6;
+    background-color: #3a3323;
+  }
+
+  main#main div[class*='white-space:nowrap'][style*='width'] {
+    white-space: normal;
+  }
+  main#main [class*='max-w-[388px]'] p[class*='white-space:nowrap']:not([class*="font-['Literata']"]) {
+    white-space: nowrap;
+  }
+
+  main#main a[class*='py-[5.86px]'] {
+    width: auto;
+    min-height: 44px;
+    padding-inline: 18px;
+    flex: none;
+  }
+  main#main a[class*='py-[5.86px]'] > p {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  main#main [class*='w-[32.26px]'] {
+    width: auto;
+    flex: none;
+  }
+  /* «То, что важно ПОНЯТЬ / перед началом» */
+  main#main [data-node='1279'] {
+    min-height: 0;
+    padding-left: 0;
+  }
+  main#main [data-node='1277'],
+  main#main [data-node='1277'] h2 {
+    min-height: 0;
+    max-width: 100%;
+  }
+
+  /* ====== Четвёртый проход ====== */
+  main#main [data-node='2694']::before {
+    background: linear-gradient(to bottom, rgb(30 22 12 / 0.1) 0, rgb(42 33 22 / 0.35) 340px, #2a2116 550px);
+  }
+  /* пункты списков: перенос задан инлайном в макете */
+  main#main :is([data-node='5807'], [class*='text-[13px]']) li span {
+    white-space: normal !important;
+  }
+  main#main > [data-node='1272'] {
+    min-height: 320px;
+    background-position: 82% center;
+  }
+  /* мелкие подписи и кнопки в одну строку */
+  main#main :is([data-node='5957'], [data-node='5958'], [data-node='5962'], [data-node='1034'], [data-node='9592']) {
+    width: auto;
+    flex-wrap: wrap;
+  }
+  main#main :is([data-node='5958'], [data-node='5962'], [data-node='9593'], [data-node='9599']) {
+    flex: none;
+    flex-wrap: nowrap;
+    width: auto;
+  }
+  main#main :is([data-node='5961'], [data-node='5965'], [data-node='1034'] > p, [data-node='9594'], [data-node='9600'], [data-node='3301'], [class*='text-[12.45px]']) {
+    white-space: nowrap;
+    flex: none;
+  }
+  main#main :is(a, div):has(> [data-node='3301'], > [class*='text-[12.45px]']) {
+    width: auto;
+    flex: none;
+    min-height: 44px;
+  }
+  /* список глав в макете нарисован раскрытым и не закрывается: на телефоне он накрывает текст */
+  main#main [data-node='4303'] {
+    display: none;
+  }
+
+  main#main :is([class*=' w-7'], [class*=' w-8'], [class*=' w-9'], [class^='w-7'], [class^='w-8'], [class^='w-9']) {
+    max-width: 100%;
+  }
+
+  /* пункты меню удобно нажимать пальцем */
+  [role='menu'] [role='menuitem'] {
+    padding-block: 11px;
+  }
+
+  /* списки в пакетах: на всю ширину карточки */
+  main#main div[class*='text-[13px]'][style*='width']:has(li) {
+    width: 100% !important;
+  }
+}

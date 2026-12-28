@@ -54,7 +54,7 @@ const FORMATS = [
   },
 ]
 
-const CARD = 'self-stretch min-h-[209px] w-full max-w-[607.5px] flex flex-row gap-2 p-space-xl items-start rounded-(--radius-l) relative cursor-pointer transition-colors duration-300'
+const CARD = 'booking-format self-stretch min-h-[209px] w-full max-w-[607.5px] flex flex-row gap-2 p-space-xl items-start rounded-(--radius-l) relative cursor-pointer transition-colors duration-300'
 const NUMBER = "w-full max-w-[60px] text-accent font-['Literata'] text-[48px] font-light leading-[60px] [white-space:nowrap]"
 const INNER = 'flex-1 min-h-[145px] w-full flex flex-col gap-space-m justify-center items-start'
 const TITLE = "text-text-primary font-['Literata'] text-[29px] font-light leading-[39px] [white-space:nowrap]"
@@ -63,7 +63,7 @@ const META_TEXT = "text-text-deep font-['Golos_Text'] text-[13px] font-normal le
 
 function CardContent({ item, active, nodes, className, headingTag = 'h3' }) {
   return (
-    <div className={`absolute left-0 top-0 min-h-[145px] ${className}`}>
+    <div className={`booking-format-layer absolute left-0 top-0 min-h-[145px] ${className}`}>
       <div className={INNER} style={{ maxWidth: active ? '420.5px' : '475.5px' }} data-node={nodes?.inner}>
         {headingTag === 'h2'
           ? <h2 className={TITLE} data-node={nodes?.title}>{item.title}</h2>
@@ -174,7 +174,7 @@ export function BookingFormats() {
       <div className="flex-1 self-stretch w-full max-w-[607.5px] min-h-[1350px] flex flex-col gap-space-l items-start relative" data-node="8320">
         <div
           ref={infoRef}
-          className="self-stretch w-full max-w-[607.5px] relative transition-[height] duration-500 ease-out motion-reduce:transition-none"
+          className="booking-panels self-stretch w-full max-w-[607.5px] relative transition-[height] duration-500 ease-out motion-reduce:transition-none"
           style={{ height: `${height}px` }}
         >
           {PANELS.map((panel, index) => (
