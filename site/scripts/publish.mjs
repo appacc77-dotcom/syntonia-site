@@ -17,7 +17,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { LAZY_CSS, addMobileRules, patchHtml, toDesktop } from './media-rewrite.mjs'
+import { LAZY_CSS, addMobileRules, holdFonts, patchHtml, toDesktop } from './media-rewrite.mjs'
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPO = resolve(SITE, '..')
@@ -205,7 +205,7 @@ for (const name of newBundles) {
   if (name.endsWith('.css')) {
     text = rewriteCssLinks(text)
     const mobile = addMobileRules(text)
-    text = mobile.css + LAZY_CSS
+    text = holdFonts(mobile.css) + LAZY_CSS
     console.log(`publish: мобильные копии картинок — ${mobile.count} правил CSS`)
   }
   write(join(OUT, 'assets', name), text)

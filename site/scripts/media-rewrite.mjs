@@ -62,6 +62,17 @@ const LAZY_BODY = `<script>(function(){var h=document.documentElement;if(!h.clas
   `addEventListener("beforeprint",function(){h.classList.remove("lz")})})()</script>`
 export const LAZY_CSS = `html.lz ${TARGET}:not([data-in]){background-image:none!important}`
 
+/** Шрифты меню и заголовка грузятся вместе с разметкой: иначе буквы сначала рисуются запасным шрифтом и перескакивают. */
+function fontPreload(body, prefix) {
+  const h1 = body.match(/<h1[^>]*>/)?.[0] ?? ''
+  const fonts = ['golos-text/golos-text-cyrillic-400-normal']
+  if (h1.includes('Cormorant')) fonts.push('cormorant-garamond/cormorant-garamond-cyrillic-300-normal')
+  else if (h1.includes('Literata')) fonts.push('literata-variable/literata-cyrillic-opsz-normal')
+  return fonts.map((f) => `    <link rel="preload" as="font" type="font/woff2" href="${prefix}fonts/${f}.woff2" crossorigin />\n`).join('')
+}
+/** Пока шрифт в пути, браузер держит место, а не показывает запасной. */
+export const holdFonts = (css) => css.replace(/font-display:\s*swap/g, 'font-display:block')
+
 /** Первая крупная картинка страницы — предзагрузка; остальные — по мере прокрутки. */
 export function patchHtml(html, prefix) {
   const body = html.slice(html.indexOf('id="root"'))
@@ -74,6 +85,6 @@ export function patchHtml(html, prefix) {
     break
   }
   return html
-    .replace('</head>', `${preload}    ${LAZY_HEAD}\n  </head>`)
+    .replace('</head>', `${fontPreload(body, prefix)}${preload}    ${LAZY_HEAD}\n  </head>`)
     .replace('</body>', `  ${LAZY_BODY}\n  </body>`)
 }
