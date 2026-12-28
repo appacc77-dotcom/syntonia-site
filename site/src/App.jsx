@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { ROUTES as PAGE_ROUTES } from './generated/router.jsx'
 import { RouteContext } from './interactive/links.jsx'
 import { PageReveal } from './interactive/components/PageReveal.jsx'
+import { SiteEffects } from './interactive/effects/SiteEffects.jsx'
 
 // QA-страница fixtures (116 изолированных состояний/DS-компонентов) грузится отдельным
 // чанком только при открытии /fixtures.html — в основной бандл не попадает.
@@ -57,9 +58,11 @@ export default function App({ route }) {
     <RouteContext.Provider value={resolved}>
       <a className="skip-link" href="#main">Перейти к содержанию</a>
       <PageReveal>
-        <Suspense fallback={null}>
-          <PageComponent />
-        </Suspense>
+        <SiteEffects>
+          <Suspense fallback={null}>
+            <PageComponent />
+          </Suspense>
+        </SiteEffects>
       </PageReveal>
     </RouteContext.Provider>
   )

@@ -1,0 +1,116 @@
+/* Эффекты сайта. Конечное состояние каждого — ровно нынешний вид страницы.
+   Без поддержки animation-timeline и при prefers-reduced-motion страница просто стоит.
+   Чтобы убрать эффект, достаточно удалить его раздел; номера — data-node из Figma. */
+.fx { display: contents; --fx-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+/* overflow: hidden делает раздел «прокручиваемым» и отрывает view() от страницы; clip выглядит так же.
+   min-width: 0 возвращает сжатие колонок, которое давал hidden */
+.fx main, .fx main > [data-node],
+.fx :is([data-node="953"], [data-node="984"], [data-node="985"], [data-node="986"], [data-node="990"], [data-node="991"], [data-node="995"], [data-node="996"], [data-node="1000"], [data-node="1001"], [data-node="1006"], [data-node="1022"], [data-node="1041"], [data-node="1062"], [data-node="1063"], [data-node="1070"], [data-node="1077"], [data-node="1088"], [data-node="1105"], [data-node="5048"], [data-node="5049"], [data-node="5069"], [data-node="5089"], [data-node="5109"], [data-node="5043"], [data-node="5178"], [data-node="5179"], [data-node="5209"], [data-node="5239"], [data-node="5240"], [data-node="5270"], [data-node="5300"], [data-node="5301"], [data-node="5331"], [data-node="5361"], [data-node="5362"], [data-node="5174"], [data-node="5427"], [data-node="5428"], [data-node="5458"], [data-node="5488"], [data-node="5489"], [data-node="5519"], [data-node="5549"], [data-node="5550"], [data-node="5580"], [data-node="5610"], [data-node="5611"], [data-node="5423"], [data-node="5154"], [data-node="5794"], [data-node="5790"], [data-node="3210"], [data-node="3211"], [data-node="3225"], [data-node="3226"], [data-node="3243"], [data-node="3253"], [data-node="3254"], [data-node="3267"], [data-node="3280"], [data-node="3293"], [data-node="2819"], [data-node="2824"], [data-node="2835"], [data-node="2846"], [data-node="9028"]) { overflow: clip !important; min-width: 0; }
+
+/* ===== Шапка: уходит при движении вниз, возвращается при движении вверх ===== */
+.fx main > div:has(> .site-header):not(.reader-header),
+.fx header[data-node='5009'] > .site-header-shell { position: fixed !important; transition: transform 450ms var(--fx-ease); }
+.fx main > [data-node='5009'] { z-index: 50; }
+.fx-header-hidden main > div:has(> .site-header):not(.reader-header, :focus-within),
+.fx-header-hidden header[data-node='5009'] > .site-header-shell:not(:focus-within) { transform: translateY(calc(-100% - 16px)); }
+
+/* ===== Копия фона: двигается она, а не текст ===== */
+.fx :is([data-node="953"], [data-node="2694"], [data-node="3200"], [data-node="5009"], [data-node="5951"], [data-node="8231"], [data-node="9024"]), .fx :is([data-node="1022"], [data-node="5155"]), .fx :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="3231"], [data-node="3255"], [data-node="3268"], [data-node="3281"], [data-node="3294"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"], [data-node="9046"]), .fx :is([data-node="1107"], [data-node="1184"], [data-node="5671"]) {
+  isolation: isolate;
+  overflow: clip !important;
+  &::before { content: ''; position: absolute; inset: 0; z-index: -1; background: inherit; pointer-events: none; }
+}
+.fx :is([data-node="1041"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"]) { position: relative; }
+
+/* ===== Отклик ссылок и кнопок (метку data-fx-link ставит SiteEffects) ===== */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fx [data-fx-link='plate'] {
+    overflow: clip; transition: transform 300ms var(--fx-ease), box-shadow 300ms ease;
+    &:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(58, 51, 35, 0.2); }
+    &::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
+      background: linear-gradient(105deg, transparent 30%, rgba(255, 236, 190, 0.42) 50%, transparent 70%);
+    }
+    &:hover::after { animation: fx-glint 800ms ease; }
+  }
+  .fx [data-fx-link='text']:hover {
+    mask: linear-gradient(105deg, #000 42%, rgba(0, 0, 0, 0.3) 50%, #000 58%) 0 0 / 300% 100% no-repeat;
+    animation: fx-shimmer 900ms ease both;
+  }
+  .fx [data-fx-arrow] { transition: transform 300ms var(--fx-ease); }
+  .fx [data-fx-link]:hover > [data-fx-arrow] { transform: translateX(5px); }
+  @keyframes fx-glint { to { transform: translateX(110%); } }
+  @keyframes fx-shimmer { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+}
+
+.fx-line { display: none; }
+
+@property --fx-r { syntax: '<percentage>'; inherits: false; initial-value: 110%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ===== Живой свет первого экрана ===== */
+  .fx :is([data-node="953"], [data-node="2694"], [data-node="3200"], [data-node="5009"], [data-node="5951"], [data-node="8231"], [data-node="9024"]) {
+    &::before { animation: fx-settle 2.6s var(--fx-ease) backwards; }
+    &::after {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: soft-light;
+      background: radial-gradient(circle 46vmax at var(--lx, 72%) var(--ly, 45%), rgba(255, 226, 170, 0.95), rgba(255, 214, 150, 0.35) 40%, transparent 72%);
+      animation: fx-breathe 7s ease-in-out infinite alternate;
+    }
+  }
+  .fx main h1, .fx main h1 + p, .fx main h1 + p + :is(p, a), .fx :is([data-node="957"], [data-node="958"], [data-node="2700"]) { animation: fx-rise 1s var(--fx-ease) backwards; }
+  .fx main h1 + p, .fx [data-node='957'] { animation-delay: 150ms; }
+  .fx main h1 + p + :is(p, a), .fx :is([data-node="958"], [data-node="2700"]) { animation-delay: 300ms; }
+  @keyframes fx-settle { from { transform: scale(1.12); } }
+  @keyframes fx-breathe { from { opacity: 0.55; } to { opacity: 1; } }
+  @keyframes fx-rise { from { opacity: 0; transform: translateY(26px); } }
+
+  /* ===== Тени листьев: низ кадра стоит, верх покачивается ===== */
+  .fx :is([data-node="1107"], [data-node="1184"], [data-node="5671"])::before { transform-origin: 50% 100%; animation: fx-sway 6.5s ease-in-out infinite alternate; }
+  @keyframes fx-sway { from { transform: scale(1.06) skewX(-1.3deg); } to { transform: scale(1.06) skewX(1.3deg); } }
+
+  @supports (animation-timeline: view()) {
+    /* ===== Глубина фото ===== */
+    .fx :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="3231"], [data-node="3255"], [data-node="3268"], [data-node="3281"], [data-node="3294"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"], [data-node="9046"]) {
+      view-timeline: --fx-photo block;
+      &::before { animation: fx-depth linear both; animation-timeline: --fx-photo; animation-range: entry 0% exit 40%; }
+    }
+    @keyframes fx-depth { from { transform: scale(1.2); } to { transform: scale(1); } }
+
+    /* ===== Шаг в арку ===== */
+    .fx :is([data-node="1022"], [data-node="5155"]) {
+      view-timeline: --fx-door block;
+      &::before { transform-origin: 72% 46%; animation: fx-door linear both; animation-timeline: --fx-door; animation-range: entry 40% exit 90%; }
+    }
+    @keyframes fx-door { from { transform: scale(1); } to { transform: scale(1.55); } }
+
+    /* ===== Рукописное пишется ===== */
+    .fx :is([data-node="970"], [data-node="977"], [data-node="987"], [data-node="992"], [data-node="997"], [data-node="1002"], [data-node="1106"], [data-node="5797"], [data-node="9033"], [data-node="9038"], [data-node="9043"], main span[class*='Great_Vibes']) { animation: fx-ink linear both; animation-timeline: view(); animation-range: entry 60% cover 42%; }
+    @keyframes fx-ink { from { clip-path: inset(-20% 104% -20% -6%); } to { clip-path: inset(-20% -12%); } }
+
+    /* ===== Строки загораются: от приглушённых к обычному цвету ===== */
+    .fx :is([data-node="988"], [data-node="993"], [data-node="998"], [data-node="1003"], [data-node="1009"], [data-node="1011"], [data-node="1014"], [data-node="9035"], [data-node="9040"], [data-node="9045"]) { animation: fx-read linear both; animation-timeline: view(); animation-range: entry 100% cover 48%; }
+    @keyframes fx-read { from { opacity: 0.22; } to { opacity: 1; } }
+    .fx :is([data-node="989"], [data-node="994"], [data-node="999"], [data-node="1004"]) { transform-origin: 0 50%; animation: fx-rule linear both; animation-timeline: view(); animation-range: entry 100% cover 46%; }
+    @keyframes fx-rule { from { transform: scaleX(0); } }
+
+    /* ===== Акварель проступает ===== */
+    .fx :is([data-node="1069"], [data-node="1071"], [data-node="1083"], [data-node="5429"], [data-node="5459"], [data-node="5490"], [data-node="5520"], [data-node="5551"], [data-node="5581"], [data-node="5612"]) {
+      mask-image: radial-gradient(ellipse at 50% 62%, #000 var(--fx-r), transparent calc(var(--fx-r) + 38%));
+      animation: fx-paint linear both; animation-timeline: view(); animation-range: entry 25% cover 52%;
+    }
+    @keyframes fx-paint { from { --fx-r: -38%; } to { --fx-r: 110%; } }
+
+    /* ===== Золотая нить: сколько прочитано (в читалке есть своя) ===== */
+    .fx:not(:has(.reader-progress)) > .fx-line {
+      display: block; position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; transform-origin: 0 50%;
+      background: linear-gradient(90deg, #b8860b, #f6e6ad 60%, #d4af37);
+      animation: fx-line linear both; animation-timeline: scroll(root);
+    }
+    @keyframes fx-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+
+/* На телефоне ::before этих блоков занят затемнением под текст (mobile.css) — его не двигаем */
+@media (max-width: 860px) {
+  .fx main#main :is([data-node="966"], [data-node="1254"], [data-node="2694"], [data-node="3200"], [data-node="5009"])::before { z-index: auto; animation: none; }
+}
