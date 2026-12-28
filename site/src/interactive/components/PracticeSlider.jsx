@@ -7,7 +7,7 @@ import { PRACTICE_CARDS } from './practiceCards.jsx'
 // визуально бесконечная карусель без дублирования узлов (data-node не дублируются).
 const FADE = 500
 
-const ARROW = 'absolute top-[428px] w-12 min-h-[48px] flex flex-row items-center rounded-full cursor-pointer p-0 m-0 border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-opacity duration-150 hover:opacity-80 motion-reduce:transition-none'
+const ARROW = 'practice-arrow absolute top-[428px] w-12 min-h-[48px] flex flex-row items-center rounded-full cursor-pointer p-0 m-0 border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-opacity duration-150 hover:opacity-80 motion-reduce:transition-none'
 
 function rotate(order, direction) {
   return direction === 'next' ? [...order.slice(1), order[0]] : [order[order.length - 1], ...order.slice(0, -1)]
@@ -35,10 +35,10 @@ export function PracticeSlider() {
 
   const cardsRow = (source) => (
     <div
-      className="w-full flex flex-row gap-space-xl items-start"
+      className="practice-track w-full flex flex-row gap-space-xl items-start"
     >
       {source.map((cardIndex) => (
-        <div key={cardIndex} className="w-[296px] min-h-[470.72px] shrink-0">
+        <div key={cardIndex} className="practice-slide w-[296px] min-h-[470.72px] shrink-0">
           {PRACTICE_CARDS[cardIndex]}
         </div>
       ))}

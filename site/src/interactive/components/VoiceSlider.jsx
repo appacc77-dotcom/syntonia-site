@@ -36,11 +36,11 @@ export function VoiceSlider({ items }) {
         onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1) } if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1) } }}
         tabIndex={0}
       >
-        <div className="flex gap-12 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateX(-${index * STEP}px)` }}>
+        <div className="voice-track flex gap-12 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateX(calc(var(--voice-step, ${STEP}px) * -${index}))` }}>
           {slides.map((item, i) => card(item, `${item.author}-${i}`))}
         </div>
       </div>
-      <div className="w-full flex flex-row items-center justify-between gap-8">
+      <div className="voice-controls w-full flex flex-row items-center justify-between gap-8">
         <div className="flex flex-row gap-1 items-center" role="tablist" aria-label="Слайды отзывов">
           {items.map((item, i) => (
             <button key={item.author + i} type="button" role="tab" aria-selected={i === index} aria-label={`Отзыв ${i + 1}`} onClick={() => go(i)} className="w-[21px] h-[15px] transition-opacity hover:opacity-80">
