@@ -1,10 +1,7 @@
 import { Page } from './Page.jsx'
 import { MastersPage } from './pages/masters.jsx'
 import { LibraryPage } from './pages/library.jsx'
-import { LibraryBookChapterPage } from './pages/library-book-chapter.jsx'
-import { LibraryBookChapterIntroPage } from './pages/library-book-chapter-intro.jsx'
-import { LibraryBookChapterTechniquePage } from './pages/library-book-chapter-technique.jsx'
-import { LibraryBookChapterStoryPage } from './pages/library-book-chapter-story.jsx'
+import { BOOK_REDIRECTS, BookReaderPage } from '../interactive/reader/BookReaderPage.jsx'
 import { PracticePage } from './pages/practice.jsx'
 import { QuizPage } from './pages/quiz.jsx'
 import { BookingPage } from './pages/booking.jsx'
@@ -28,10 +25,8 @@ export const ROUTES = {
   '/index.html': Page,
   '/masters.html': MastersPage,
   '/library.html': LibraryPage,
-  '/library/book-chapter.html': LibraryBookChapterPage,
-  '/library/book-chapter-intro.html': LibraryBookChapterIntroPage,
-  '/library/book-chapter-technique.html': LibraryBookChapterTechniquePage,
-  '/library/book-chapter-story.html': LibraryBookChapterStoryPage,
+  '/library/book.html': BookReaderPage,
+  ...BOOK_REDIRECTS,
   '/practice.html': PracticePage,
   '/quiz.html': QuizPage,
   '/booking.html': BookingPage,

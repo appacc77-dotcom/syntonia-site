@@ -12,11 +12,12 @@ site/                 исходники: React-страницы и секции
   src/generated/        страницы/секции, сгенерированные из Figma (FigCraft)
   src/interactive/      интерактив: quiz, слайдеры, FAQ, reveal, ссылки
   src/App.jsx, main.jsx, entry-server.jsx, base.css, fonts.css
-  data/routes.json      24 маршрута; data/seo.json — title/description/OG
+  data/routes.json      25 маршрутов; data/seo.json — title/description/OG
   scripts/ssg.mjs       пререндер маршрутов в HTML (SSG)
   scripts/publish.mjs   сборка → корень репозитория (переименование ассетов, SEO-слой, 404)
   public/fonts/         локальные шрифты (без @fontsource на клиенте)
   asset-map.json        карта имён ассетов: raw-имя из исходников → оптимизированное имя в assets/
+book/                 текст книги (Markdown) и иллюстрации: правятся отдельно от сайта, см. book/README.md
 assets/               опубликованные изображения (WebP near-lossless, дедуплицированы)
 fonts/                опубликованные шрифты
 *.html, 404.html      опубликованные страницы (результат сборки)
@@ -31,7 +32,7 @@ npm ci                 # один раз
 npm run deploy         # build (vite + SSG + ворота) + publish в корень репозитория
 ```
 
-Ворота сборки: 24/24 маршрута с SSG-разметкой, title/description/OG на каждой странице,
+Ворота сборки: 25/25 маршрутов с SSG-разметкой, title/description/OG на каждой странице,
 один бандл CSS/JS, переносимость (никаких корневых URL), бюджет main-js gzip < 300 КБ.
 Публикация проверяет, что все ссылки на ассеты существуют, и что в опубликованных файлах нет
 корневых URL (кроме `404.html`, где пути абсолютные `/syntonia-site/...`).

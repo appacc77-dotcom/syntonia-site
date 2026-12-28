@@ -20,6 +20,11 @@
       "frame": "main"
     },
     {
+      "route": "/library/book.html",
+      "page": "Library",
+      "frame": "book-chapter"
+    },
+    {
       "route": "/library/book-chapter.html",
       "page": "Library",
       "frame": "book-chapter"

@@ -111,7 +111,7 @@ function jsonLd(route, ogImage) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
 }
 
-const NOINDEX = /^\/(login|account-[a-z]+|checkout-confirm|thanks-[a-z]+)\.html$/
+const NOINDEX = /^\/(login|account-[a-z]+|checkout-confirm|thanks-[a-z]+|library\/book-chapter[a-z-]*)\.html$/
 
 function seoHead(route, ogImage) {
   const path = route === '/' ? '/' : `/${route.replace(/^\//, '')}`
