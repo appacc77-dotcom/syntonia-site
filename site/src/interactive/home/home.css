@@ -40,7 +40,7 @@
 .home-hero-photo { position: absolute; inset: 0; }
 .home-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(35, 25, 15, 0.72), rgba(35, 25, 15, 0.08) 70%); }
 .home-hero-body { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(40px, 8vh, 88px); color: #fff; }
-.home-hero h1 { font: 300 clamp(40px, 6.2vw, 92px)/1.04 'Literata', serif; letter-spacing: -0.02em; max-width: 11em; text-wrap: balance; }
+.home-hero h1 { font: 300 clamp(40px, 6.2vw, 92px)/1.04 'Literata', serif; letter-spacing: -0.02em; max-width: 8.4em; text-wrap: balance; }
 .home-hero p { margin: 24px 0 32px; max-width: 30em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; }
 
 /* 2. Узнавание */
@@ -115,6 +115,8 @@
 
 @media (max-width: 860px) {
   .home-pain, .home-founder, .home-process-grid, .home-formats, .home-library { grid-template-columns: minmax(0, 1fr); }
+  /* свет уходит вправо от заголовка */
+  .home-hero-photo { background-position: 60% 50% !important; }
   .home-pain .home-h2 { position: static; }
   .home-pain li { padding: 22px 0; }
   .home-founder { padding-right: 0; }
