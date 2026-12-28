@@ -9,6 +9,7 @@
  *  3. SEO-слой production: canonical/og:url/og:image/robots в каждый HTML (профиль public).
  *  4. 404.html — копия not-found.html с абсолютными путями /syntonia-site/... (Pages отдаёт её
  *     на любой глубине URL, поэтому относительные пути там не работают).
+ *  4b. Картинки: лёгкие копии, мобильные варианты, загрузка по прокрутке (media-rewrite.mjs).
  *  5. Шрифты/ассеты не перезаписываются, если не изменились; старые хэши css/js удаляются.
  *
  * Usage: node site/scripts/publish.mjs [--dry] [--out <dir>]
@@ -16,6 +17,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { LAZY_CSS, addMobileRules, patchHtml, toDesktop } from './media-rewrite.mjs'
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPO = resolve(SITE, '..')
@@ -45,7 +47,7 @@ function rewriteNames(text) {
     out = out.split(from).join(to)
     out = out.split(escCss(from)).join(escCss(to))
   }
-  return out
+  return toDesktop(out)
 }
 
 /** og:image маршрута: social/… как есть, assets/… через карту имён, иначе глобальный fallback. */
@@ -169,6 +171,7 @@ for (const route of routes) {
     if (!html.includes('</head>')) fail(`${file}: нет </head>`)
     html = html.replace('</head>', `${seoHead(route, ogImage)}\n  </head>`)
   }
+  html = patchHtml(html, file.includes('/') ? '../' : '')
   write(join(OUT, file), html)
 }
 
@@ -187,6 +190,7 @@ for (const route of routes) {
     .replace(/\n {4}<meta property="og:url"[^\n]*\n/, '\n')
     .replace(/\n {4}<meta property="og:image"[^\n]*\n/, '\n')
   if (!html.includes('name="robots"')) html = html.replace('</head>', '    <meta name="robots" content="noindex, follow" />\n  </head>')
+  html = patchHtml(html, `${BASE_PATH}/`)
   write(join(OUT, '404.html'), html)
 }
 
@@ -198,7 +202,12 @@ const oldBundles = oldAssetFiles.filter((f) => /^main-.*\.(css|js)$/.test(f))
 for (const name of newBundles) {
   let text = readFileSync(join(DIST, 'assets', name), 'utf8')
   text = rewriteNames(text)
-  if (name.endsWith('.css')) text = rewriteCssLinks(text)
+  if (name.endsWith('.css')) {
+    text = rewriteCssLinks(text)
+    const mobile = addMobileRules(text)
+    text = mobile.css + LAZY_CSS
+    console.log(`publish: мобильные копии картинок — ${mobile.count} правил CSS`)
+  }
   write(join(OUT, 'assets', name), text)
 }
 
