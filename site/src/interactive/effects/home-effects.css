@@ -1,0 +1,124 @@
+/* Эффекты главной. Конечное состояние каждого — ровно нынешний вид страницы.
+   Без поддержки animation-timeline и при prefers-reduced-motion страница просто стоит. */
+.fx { display: contents; --fx-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+/* overflow: hidden делает раздел «прокручиваемым» и отрывает view() от страницы; clip выглядит так же */
+.fx main, .fx main > [data-node], .fx [data-node="953"], .fx [data-node="1022"],
+.fx [data-node="1041"], .fx [data-node="1105"], .fx [data-node="1088"], .fx [data-node="1006"],
+.fx :is([data-node="984"], [data-node="985"], [data-node="986"], [data-node="990"], [data-node="991"], [data-node="995"], [data-node="996"], [data-node="1000"], [data-node="1001"]),
+.fx :is([data-node="1062"], [data-node="1063"], [data-node="1070"], [data-node="1077"]) { overflow: clip !important; }
+
+/* Шапка */
+.fx-header main > div:first-child { position: fixed !important; transition: transform 450ms var(--fx-ease); }
+.fx-header-hidden main > div:first-child:not(:focus-within) { transform: translateY(calc(-100% - 16px)); }
+
+/* Копия фона раздела: двигается она, а не текст */
+.fx-light [data-node="953"], .fx-door [data-node="1022"],
+.fx-depth :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"]),
+.fx-leaves :is([data-node="1107"], [data-node="1184"]) { isolation: isolate; }
+.fx-light [data-node="953"]::before, .fx-door [data-node="1022"]::before,
+.fx-depth :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"])::before,
+.fx-leaves :is([data-node="1107"], [data-node="1184"])::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: inherit; pointer-events: none;
+}
+
+.fx-depth [data-node="1041"] { position: relative; }
+
+/* Отклик кнопок */
+@media (hover: hover) {
+  .fx-touch main a[class*="rounded-(--radius-s)"] { overflow: clip; transition: transform 300ms var(--fx-ease), box-shadow 300ms ease; }
+  .fx-touch main a[class*="rounded-(--radius-s)"]::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 236, 190, 0.42) 50%, transparent 70%);
+  }
+  .fx-touch main a[class*="rounded-(--radius-s)"]:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(58, 51, 35, 0.2); }
+  .fx-touch main a[class*="rounded-(--radius-s)"]:hover::after { transform: translateX(110%); transition: transform 800ms ease; }
+  .fx-touch main a > div:last-child { transition: transform 300ms var(--fx-ease); }
+  .fx-touch main a:hover > div:last-child { transform: translateX(5px); }
+}
+
+.fx-line { display: none; }
+
+@property --fx-r { syntax: '<percentage>'; inherits: false; initial-value: 110%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Живой свет */
+  .fx-light [data-node="953"]::before { animation: fx-settle 2.6s var(--fx-ease) both; }
+  .fx-light [data-node="953"]::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: radial-gradient(circle 46vmax at var(--lx, 72%) var(--ly, 45%), rgba(255, 226, 170, 0.95), rgba(255, 214, 150, 0.35) 40%, transparent 72%);
+    animation: fx-breathe 7s ease-in-out infinite alternate;
+  }
+  .fx-light :is([data-node="956"], [data-node="957"], [data-node="958"]) { animation: fx-rise 1s var(--fx-ease) both; }
+  .fx-light [data-node="957"] { animation-delay: 150ms; }
+  .fx-light [data-node="958"] { animation-delay: 300ms; }
+  @keyframes fx-settle { from { transform: scale(1.12); } }
+  @keyframes fx-breathe { from { opacity: 0.55; } to { opacity: 1; } }
+  @keyframes fx-rise { from { opacity: 0; transform: translateY(26px); } }
+
+  /* Тени листьев: низ кадра стоит, верх покачивается */
+  .fx-leaves :is([data-node="1107"], [data-node="1184"])::before { transform-origin: 50% 100%; animation: fx-sway 6.5s ease-in-out infinite alternate; }
+  @keyframes fx-sway { from { transform: scale(1.06) skewX(-1.3deg); } to { transform: scale(1.06) skewX(1.3deg); } }
+
+  @supports (animation-timeline: view()) {
+    /* Глубина фото */
+    .fx-depth :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"]) { view-timeline: --fx-photo block; }
+    .fx-depth :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"])::before {
+      animation: fx-depth linear both; animation-timeline: --fx-photo; animation-range: entry 0% exit 40%;
+    }
+    @keyframes fx-depth { from { transform: scale(1.2); } to { transform: scale(1); } }
+
+    /* Шаг в арку */
+    .fx-door [data-node="1022"] { view-timeline: --fx-door block; }
+    .fx-door [data-node="1022"]::before { transform-origin: 72% 46%; animation: fx-door linear both; animation-timeline: --fx-door; animation-range: entry 40% exit 90%; }
+    @keyframes fx-door { from { transform: scale(1); } to { transform: scale(1.55); } }
+
+    /* Рукописное пишется */
+    .fx-ink :is([data-node="970"], [data-node="977"], [data-node="987"], [data-node="992"], [data-node="997"], [data-node="1002"], [data-node="1106"]) {
+      animation: fx-ink linear both; animation-timeline: view(); animation-range: entry 60% cover 42%;
+    }
+    @keyframes fx-ink { from { clip-path: inset(-20% 104% -20% -6%); } to { clip-path: inset(-20% -12%); } }
+
+    /* Строки загораются: от приглушённых к обычному цвету */
+    .fx-read :is([data-node="988"], [data-node="993"], [data-node="998"], [data-node="1003"], [data-node="1009"], [data-node="1011"], [data-node="1014"]) {
+      animation: fx-read linear both; animation-timeline: view(); animation-range: entry 100% cover 48%;
+    }
+    @keyframes fx-read { from { opacity: 0.22; } to { opacity: 1; } }
+    .fx-read :is([data-node="989"], [data-node="994"], [data-node="999"], [data-node="1004"]) {
+      transform-origin: 0 50%; animation: fx-rule linear both; animation-timeline: view(); animation-range: entry 100% cover 46%;
+    }
+    @keyframes fx-rule { from { transform: scaleX(0); } }
+
+    /* Акварель проступает */
+    .fx-paint :is([data-node="1069"], [data-node="1071"], [data-node="1083"]) {
+      mask-image: radial-gradient(ellipse at 50% 62%, #000 var(--fx-r), transparent calc(var(--fx-r) + 38%));
+      animation: fx-paint linear both; animation-timeline: view(); animation-range: entry 25% cover 52%;
+    }
+    @keyframes fx-paint { from { --fx-r: -38%; } to { --fx-r: 110%; } }
+
+    /* Золотая нить */
+    .fx-line {
+      display: block; position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; transform-origin: 0 50%;
+      background: linear-gradient(90deg, #b8860b, #f6e6ad 60%, #d4af37);
+      animation: fx-line linear both; animation-timeline: scroll(root);
+    }
+    @keyframes fx-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+
+/* На телефоне у этих двух блоков ::before занят подложкой под текст — её не двигаем */
+@media (max-width: 860px) {
+  .fx-depth main#main > :is([data-node="966"], [data-node="1254"])::before { z-index: auto; animation: none; }
+}
+
+/* Панель выбора (только в сборке для показа) */
+.fx-panel { position: fixed; z-index: 70; left: 16px; bottom: 16px; width: 320px; max-width: calc(100vw - 32px); border-radius: 12px; background: #fbf8f1; color: #433d34; box-shadow: 0 16px 48px rgba(35, 25, 15, 0.3); font: 400 15px/1.35 'Golos Text', sans-serif; overflow: hidden; }
+.fx-panel button { cursor: pointer; }
+.fx-panel-head { width: 100%; display: flex; justify-content: space-between; padding: 14px 16px; background: #3a3323; color: #f3ede0; }
+.fx-panel-body { max-height: min(62vh, 560px); overflow-y: auto; padding: 6px 16px 14px; }
+.fx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e7e0d4; }
+.fx-row label { flex: 1; display: flex; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; }
+.fx-row input { width: 18px; height: 18px; flex: none; accent-color: #5a5a36; }
+.fx-row small { display: block; font-size: 13px; color: #6b6357; }
+.fx-row button { padding: 8px 0; font-size: 13px; color: #5a5a36; text-decoration: underline; white-space: nowrap; }
+.fx-panel-all { display: flex; gap: 8px; padding-top: 12px; }
+.fx-panel-all button { flex: 1; padding: 10px 6px; border: 1px solid #8a8560; border-radius: 4px; font-size: 13px; color: #5a5a36; }
