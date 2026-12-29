@@ -30,7 +30,7 @@ const FORMATS = [
     title: 'Программа 3 встречи',
     subtitle: 'Последовательная работа с запросом в трёх индивидуальных встречах.',
     duration: '3 × 2 часа',
-    price: '$560',
+    price: '$650',
     metaWidth: 113,
     nodes: { wrap: '8270', num: '8271', outer: '8272', inner: '8273', title: '8274', subtitle: '8275', meta: '8276', duration: '8277', dot: '8278', price: '8279', divider: '8282' },
   },
