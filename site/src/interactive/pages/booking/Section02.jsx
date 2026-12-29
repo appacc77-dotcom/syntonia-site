@@ -51,7 +51,7 @@ export function Section02() {
                   <div className="w-[113px] min-h-[20px] flex flex-row gap-space-s justify-center items-center relative" data-node="8276">
                     <p className="text-text-deep font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap]" data-node="8277">3 × 2 часа</p>
                     <div className="w-[3px] h-[3px] rounded-full bg-text-deep" data-node="8278"></div>
-                    <p className="text-text-deep font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap]" data-node="8279">$560</p>
+                    <p className="text-text-deep font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap]" data-node="8279">$650</p>
                   </div>
                 </div>
               </div>
